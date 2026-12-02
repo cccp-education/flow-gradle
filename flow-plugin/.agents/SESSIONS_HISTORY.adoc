@@ -37,3 +37,5 @@ publication. Rapport `.agents/sessions/003-eager-publication-jitpack-only.adoc`.
 conventions en `0.0.20`). Aucune CI, aucun test, aucune publication. `FLW-2`
 reporté en session 005. Rapport
 `.agents/sessions/004-gbl-014-5-channel-conditional-settings.adoc`.
+
+[2026-12-01] Session 005 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `flow-gradle/flow-plugin/.agents/sessions/005-conventions-adoption.adoc`.
