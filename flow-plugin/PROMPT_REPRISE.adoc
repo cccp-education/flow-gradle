@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — flow-gradle (Oakland) — Session 004 (close) — GBL-014-5 / GBL-014-4
 :session: 004
-:date: 2026-11-15
-:etat: TERMINÉE
+:date: 2026-12-11
+:etat: Kotlin 2.5.0 aligné. TERMINÉE
 :epic_actif: GBL-014 (canal dual) — rollout settings + shim
 :epic_suivant: FLW-2 (flowStatus) — session 005
 
@@ -39,3 +39,8 @@ Statut complet du flow ticket→PR→review→merge.
 - `GITHUB_TOKEN` en variable d'environnement uniquement
 - Publication : canal **dual** `-Pchannel` (défaut `jitpack`) ; un tag = un commit
 - Local = Build, Tests = CI ; commits autorisés (décision pilote 2026-11-11)
+
+== Kotlin 2.5.0 alignment (cross-borough)
+
+* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
+* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
