@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — flow-gradle (Oakland) — Session 004 (close) — GBL-014-5 / GBL-014-4
-:session: 004
+:session: 5
 :date: 2026-12-11
 :etat: Kotlin 2.5.0 aligné. TERMINÉE
 :epic_actif: GBL-014 (canal dual) — rollout settings + shim
