@@ -5,6 +5,7 @@ _Règles absolues_ : voir `AGENT.adoc`
 _DAG_ : N4 — Plugin Gradle d'orchestration merge/close/CI
 _Dépendance N4_ : ticket-gradle (compileOnly), review-gradle (compileOnly)
 
+_Derniere mise a jour : 2026-12-16 — Session 006 — hygiène AsciiDoc (0 ERROR/0 WARNING sur `SESSIONS_HISTORY.adoc`)_
 _Derniere mise a jour : 2026-11-15 — Session 004 — GBL-014-5 : settings conditionnels `-Pchannel` (défaut `jitpack`, JitPack repo + shim seulement en `jitpack`) + shim conventions `0.0.19` (GBL-014-4)_
 _Dernière mise à jour_ : 2026-11-13 (Session 002 — CNV-17 : JitPack **canal unique** des artefacts publics ; shim `conventions-plugin:0.0.17`, BOM `0.0.136`, coordonnée `flow-plugin:0.0.1`.)
 _Session terminée_ : 004 — GBL-014-5 / GBL-014-4 : settings conditionnels au canal, shim `0.0.19` ✅ TERMINÉ
