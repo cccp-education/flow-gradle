@@ -70,3 +70,12 @@ consommateur modifiée ? **non**. Rapport
 `.agents/SESSIONS_HISTORY.adoc` réparé (structure AsciiDoc), chargement
 **0 ERROR / 0 WARNING**. Aucun code/test/build. Commit `ab3b7f4`.
 Rapport `.agents/sessions/006-hygiene-asciidoc.adoc`.
+
+== Session 008 — CNV-21-4 : convention `quality` — 2026-12-29
+
+Convention `education.cccp.build.quality` (0.0.57) appliquée : explicit API
+(`public class FlowPlugin`), warnings-as-errors, ABI (`api/flow-plugin.api`),
+locking (`gradle.lockfile` + `settings-gradle.lockfile`). Gates
+`compileKotlin`/`checkKotlinAbi`/`validatePlugins` VERTS ; aucun workflow CI ;
+aucun bump/publication/tag. Surface consommateur ? **non**. Rapport
+`.agents/sessions/008-cnv-21-4-quality-adoption.adoc`.

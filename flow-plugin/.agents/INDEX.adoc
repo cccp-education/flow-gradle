@@ -5,12 +5,14 @@ _Règles absolues_ : voir `AGENT.adoc`
 _DAG_ : N4 — Plugin Gradle d'orchestration merge/close/CI
 _Dépendance N4_ : ticket-gradle (compileOnly), review-gradle (compileOnly)
 
-_Dernière mise à jour : 2026-12-29 — Session 007 — CNV-21-5 : settings plugin `build.workspace` 0.0.57, catalogue 0.0.268, plugins conventions sans version ; compiles + validatePlugins VERTS ; rapport `.agents/sessions/007-cnv-21-5-adoption-conventions-0.0.57.adoc`._
+_Dernière mise à jour : 2026-12-29 — Session 008 — CNV-21-4 : convention `quality` (explicit API, ABI, lockfiles), `api/flow-plugin.api` ; gates VERTS ; rapport `.agents/sessions/008-cnv-21-4-quality-adoption.adoc`._
+_Dernière mise à jour (antérieure) : 2026-12-29 — Session 007 — CNV-21-5 : settings plugin `build.workspace` 0.0.57, catalogue 0.0.268, plugins conventions sans version ; compiles + validatePlugins VERTS ; rapport `.agents/sessions/007-cnv-21-5-adoption-conventions-0.0.57.adoc`._
 _Derniere mise a jour : 2026-12-16 — Session 006 — hygiène AsciiDoc (0 ERROR/0 WARNING sur `SESSIONS_HISTORY.adoc`)_
 _Derniere mise a jour : 2026-11-15 — Session 004 — GBL-014-5 : settings conditionnels `-Pchannel` (défaut `jitpack`, JitPack repo + shim seulement en `jitpack`) + shim conventions `0.0.19` (GBL-014-4)_
 _Dernière mise à jour_ : 2026-11-13 (Session 002 — CNV-17 : JitPack **canal unique** des artefacts publics ; shim `conventions-plugin:0.0.17`, BOM `0.0.136`, coordonnée `flow-plugin:0.0.1`.)
-_Session terminée_ : 007 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `build.workspace` ✅ TERMINÉ
-_Prochaine session_ : 008 — flowStatus (EPIC FLW-2) : statut complet du flow ticket→PR→review→merge
+_Session terminée_ : 008 — CNV-21-4 : adoption convention `quality` (explicit API, ABI, locking) ✅ TERMINÉ
+_Session terminée (antérieure)_ : 007 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `build.workspace` ✅ TERMINÉ
+_Prochaine session_ : 009 — flowStatus (EPIC FLW-2) : statut complet du flow ticket→PR→review→merge
 
 == Roadmap
 

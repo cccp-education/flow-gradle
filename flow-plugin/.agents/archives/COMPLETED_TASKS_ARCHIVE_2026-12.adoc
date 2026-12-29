@@ -10,3 +10,9 @@
 * Compiles + `validatePlugins` VERTS ; aucun bump/publication/tag ; surface consommateur ? non.
 * Rapport `flow-gradle/flow-plugin/.agents/sessions/007-cnv-21-5-adoption-conventions-0.0.57.adoc`.
 
+
+== Session 008 — 2026-12-29 — CNV-21-4 convention `quality`
+
+* Convention `quality` appliquée (explicit API, ABI, lockfiles).
+* Gates `compileKotlin`/`checkKotlinAbi`/`validatePlugins` VERTS ; surface consommateur ? non.
+* Rapport `flow-gradle/flow-plugin/.agents/sessions/008-cnv-21-4-quality-adoption.adoc`.

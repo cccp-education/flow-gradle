@@ -5,3 +5,8 @@ Aucun test — session 000 bootstrap uniquement.
 
 * Aucun test modifié ni ajouté. Suppression de la dépendance de test fantôme
   `io.cucumber:cucumber-kotlin` (artefact inexistant) dans `build.gradle.kts`.
+
+== Session 008 — CNV-21-4 `quality`
+
+* Aucun test modifié ni ajouté (le dépôt n'a pas de tests).
+* ABI publique figée : `api/flow-plugin.api`.

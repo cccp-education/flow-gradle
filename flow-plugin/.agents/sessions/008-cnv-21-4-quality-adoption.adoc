@@ -1,0 +1,27 @@
+= Session 008 — CNV-21-4 : adoption convention `quality`
+:session: 008
+:date: 2026-12-29
+:borough: Oakland — flow-gradle (N4)
+:type: adoption convention qualité (conventions 0.0.57)
+
+== Livré
+
+* Convention `education.cccp.build.quality` (0.0.57) appliquée à `flow-plugin` :
+  `allWarningsAsErrors`, explicit API strict (`compileKotlin`), `abiValidation()`,
+  `dependencyLocking.lockAllConfigurations()`.
+* Explicit API : `public class FlowPlugin`.
+* `flow-plugin/api/flow-plugin.api` généré (`updateKotlinAbi`) et commité.
+* `flow-plugin/gradle.lockfile` + `settings-gradle.lockfile` générés
+  (`--write-locks`).
+
+== Vérifications locales (Local = Build, aucun test local)
+
+* `:flow-plugin:compileKotlin` / `:flow-plugin:checkKotlinAbi` /
+  `:flow-plugin:validatePlugins` VERTS.
+* Aucun workflow CI dans ce dépôt ; aucun bump/publication/tag.
+* Surface consommateur : **non**.
+
+== Constat
+
+* Aucun test dans le dépôt ; aucun warning ni violation explicit-API à corriger
+  au-delà de `FlowPlugin`.

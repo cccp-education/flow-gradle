@@ -1,24 +1,24 @@
 = PROMPT_REPRISE — flow-gradle (Oakland)
-:session: 007
+:session: 008
 :date: 2026-12-29
-:etat: CNV-21-5 TERMINÉE — conventions 0.0.57 + settings plugin build.workspace
-:epic_actif: CNV-21 (vague 2) — adoption conventions 0.0.57
-:epic_suivant: FLW-2 (flowStatus) — session 008
+:etat: CNV-21-4 terminée — convention `quality` adoptée (conventions 0.0.57)
+:epic_actif: CNV-21-4 — adoption convention qualité
+:epic_suivant: FLW-2 (flowStatus) — session 009
 
-== Session 007 terminée — CNV-21-5
+== Session 008 terminée — CNV-21-4 `quality`
 
-* Settings plugin `education.cccp.build.workspace` 0.0.57 (racine + `flow-plugin`),
-  `workspaceConventions` : catalogue `0.0.268`, JitPack `0.0.136`, conventions
-  JitPack `0.0.19`.
-* Plugins `education.cccp.build.*` sans version (classpath settings) ; plateforme
-  BOM projetée par canal (central `0.0.268` / jitpack `0.0.136`).
-* Suppression préexistante `io.cucumber:cucumber-kotlin` (artefact inexistant).
-* Compiles + `validatePlugins` VERTS ; `ktlintCheck` absent (pas de plugin lint) ;
-  aucun workflow CI dans ce dépôt. Aucun bump/publication/tag.
+* Convention figée `education.cccp.build.quality` appliquée à `flow-plugin` :
+  `allWarningsAsErrors`, explicit API strict, `abiValidation()`,
+  `dependencyLocking.lockAllConfigurations()`.
+* Explicit API : `public class FlowPlugin`.
+* `api/flow-plugin.api` généré (`updateKotlinAbi`) ; `gradle.lockfile` +
+  `settings-gradle.lockfile` générés (`--write-locks`).
+* Gates : `compileKotlin`, `checkKotlinAbi`, `validatePlugins` VERTS ;
+  aucun workflow CI dans ce dépôt ; aucun bump/publication/tag.
 * Surface consommateur modifiée ? **non**.
-* Rapport : `.agents/sessions/007-cnv-21-5-adoption-conventions-0.0.57.adoc`.
+* Rapport : `.agents/sessions/008-cnv-21-4-quality-adoption.adoc`.
 
-== Prochaine mission (session 008) — FLW-2 flowStatus
+== Prochaine mission (session 009) — FLW-2 flowStatus
 
 Statut complet du flow ticket→PR→review→merge.
 

@@ -1,0 +1,38 @@
+= Cadrage CNV-21-4 — Adoption convention `quality`
+:session: 008
+:date: 2026-12-29
+:borough: Oakland — flow-gradle (N4)
+:statut: ✅ TERMINÉ (session 008)
+
+== Mission
+
+Appliquer la convention figée `education.cccp.build.quality` (conventions
+`0.0.57`) au build `flow-plugin` : gel de `allWarningsAsErrors`,
+`-Xexplicit-api=strict` sur `compileKotlin`, `abiValidation()` et
+`dependencyLocking.lockAllConfigurations()`.
+
+== Constat
+
+* `flow-plugin` : 1 fichier source main (`flow/FlowPlugin.kt`), aucun test.
+* Aucune politique qualité n'était déclarée (ni warnings-as-errors, ni explicit
+  API, ni ABI, ni lockfiles).
+* `flow-plugin/build.gradle.kts` n'appliquait pas `education.cccp.build.quality`.
+
+== Décisions
+
+* Appliquer la convention `quality` (aucun réglage local).
+* Rendre `FlowPlugin` explicit-API (`public class FlowPlugin`).
+* Générer `api/flow-plugin.api` (`updateKotlinAbi`) et les lockfiles
+  (`gradle.lockfile`, `settings-gradle.lockfile` via `--write-locks`).
+
+== Livrable
+
+* `flow-plugin/build.gradle.kts` : `id("education.cccp.build.quality")`.
+* `flow-plugin/src/main/kotlin/flow/FlowPlugin.kt` : `public class`.
+* `flow-plugin/api/flow-plugin.api`, `flow-plugin/gradle.lockfile`,
+  `settings-gradle.lockfile`.
+
+== Gates (Local = Build)
+
+`compileKotlin`, `checkKotlinAbi`, `validatePlugins` VERTS. Aucun test local.
+Aucun bump, aucune publication, aucun tag. Surface consommateur : **non**.
