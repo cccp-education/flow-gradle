@@ -3,7 +3,7 @@
 
 _Date création_ : 2026-06-01
 _Version_ : 0.1.0-SNAPSHOT
-_Dernière mise à jour_ : 2026-11-15 (session 004 — GBL-014-5 / GBL-014-4)
+_Dernière mise à jour_ : 2026-12-29 (session 007 — CNV-21-5)
 
 '''
 == Vision Produit
@@ -104,8 +104,9 @@ et le pipeline CI (runner-gradle).
 * Aucun code Kotlin, aucun test, aucune publication.
 * `FLW-2` reste ouvert ; reporté en session 005.
 * Rapport : `.agents/sessions/004-gbl-014-5-channel-conditional-settings.adoc`
-== 🟡 CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (planifié 2026-12-29)
+== ✅ CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (TERMINÉ session 007 — 2026-12-29)
 
 * Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
-* Périmètre : `flow-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
-* Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).
+* Livré : settings plugin `education.cccp.build.workspace` 0.0.57 (racine + `flow-plugin`), `workspaceConventions` catalogue `0.0.268` / JitPack `0.0.136` / conventions JitPack `0.0.19`, ids conventions sans version, plateforme BOM projetée par canal (`central` 0.0.268 / `jitpack` 0.0.136), gardes locales : aucune (aucun test).
+* Vérifs : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`, `validatePlugins` VERTS (`ktlintCheck` absent, plugin lint non appliqué) ; aucun workflow CI ; aucun bump/publication/tag ; surface consommateur non modifiée.
+* Rapport : `.agents/sessions/007-cnv-21-5-adoption-conventions-0.0.57.adoc`.

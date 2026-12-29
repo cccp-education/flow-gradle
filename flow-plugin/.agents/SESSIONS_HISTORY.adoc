@@ -55,6 +55,16 @@ reporté en session 005. Rapport
 
 Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres alignées sur le BOM 0.0.183 (jackson 2.21.2, cucumber 7.34.3, junit-platform 1.14.3, testcontainers 1.21.4, logback 1.5.32, mockito 5.23/6.2.3, assertj 3.27.7, docker-java 3.7.0, jgit 7.8, rdbc-pool 1.0.2, xz 1.12, asciidoctorj-diagram 3.2.1/1.2026.2). Changements build-only.
 
+== Session 007 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace` — 2026-12-29
+
+Settings plugin `education.cccp.build.workspace` 0.0.57 (racine + `flow-plugin`),
+`workspaceConventions` catalogue `0.0.268` / JitPack `0.0.136` ; plugins conventions
+sans version ; plateforme BOM projetée par canal ; suppression de la dépendance
+fantôme `cucumber-kotlin` (préexistante). Compiles + `validatePlugins` VERTS ;
+`ktlintCheck` absent ; aucun workflow CI. Aucun bump/publication/tag. Surface
+consommateur modifiée ? **non**. Rapport
+`.agents/sessions/007-cnv-21-5-adoption-conventions-0.0.57.adoc`.
+
 == Session 006 — Hygiène AsciiDoc — 2026-12-16
 
 `.agents/SESSIONS_HISTORY.adoc` réparé (structure AsciiDoc), chargement

@@ -1,0 +1,41 @@
+= Session 007 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `build.workspace`
+:session: 007
+:date: 2026-12-29
+:type: rollout conventions 0.0.57 + settings plugin
+:epic: CNV-21 (vague 2)
+
+== Livré
+
+* `flow-plugin/settings.gradle.kts` migré vers le settings plugin
+  `education.cccp.build.workspace` `0.0.57` : bootstrap `pluginManagement`,
+  `foojay` 1.0.0 + `nmcp.settings` 1.5.0 + `workspace` 0.0.57, bloc
+  `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion =
+  "0.0.136"; jitpackConventionsVersion = "0.0.19"; projectName = "flow-plugin" }`.
+  Canal, dépôts, shim `useModule` et `rootProject.name` délégués au plugin.
+* `settings.gradle.kts` racine migré de la même façon (`projectName = "flow-gradle"`).
+* `flow-plugin/build.gradle.kts` : plugins `education.cccp.build.*` déclarés
+  **sans version** (classpath settings) ; plateforme BOM projetée par canal
+  (`central` → `education.cccp:workspace-bom:0.0.268`, `jitpack` → donnée de
+  canal conservée `com.github.cccp-education.workspace-bom:workspace-bom:0.0.136`).
+* Correctif minimal de résolution préexistant : suppression de la dépendance
+  fantôme `io.cucumber:cucumber-kotlin` (artefact inexistant, cassait
+  `compileTestKotlin` à HEAD avant migration — vérifié par worktree) ; les
+  dépendances Cucumber + BOM restent fournies par la convention `.cucumber`.
+* Aucune garde locale ne lisait `settings.gradle.kts` (aucun test dans `src/`).
+
+== Vérifications locales (Local = Build, aucun test local)
+
+[source,shell]
+----
+./gradlew :flow-plugin:compileKotlin :flow-plugin:compileTestKotlin \
+  :flow-plugin:compileFunctionalTestKotlin :flow-plugin:validatePlugins
+----
+
+Build **SUCCESSFUL** (`compileFunctionalTestKotlin NO-SOURCE`,
+`compileTestKotlin NO-SOURCE`, `validatePlugins` OK).
+
+* `ktlintCheck` : tâche absente (plugin `build.lint` non appliqué sur ce borough).
+* Aucun workflow GitHub Actions (`workflow_dispatch` absent, pas de `.github/`) :
+  aucune CI déclenchée.
+* Aucun test local, zéro secret, aucun bump/publication/tag.
+* Surface consommateur modifiée ? **non**.

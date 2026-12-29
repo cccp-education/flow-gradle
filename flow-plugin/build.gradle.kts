@@ -1,15 +1,22 @@
 plugins {
-    id("education.cccp.build.gradle-plugin") version "0.0.32"
-    id("education.cccp.build.publishing") version "0.0.32"
-    id("education.cccp.build.functional-test") version "0.0.32"
-    id("education.cccp.build.cucumber") version "0.0.32"
+    id("education.cccp.build.gradle-plugin")
+    id("education.cccp.build.publishing")
+    id("education.cccp.build.functional-test")
+    id("education.cccp.build.cucumber")
 }
 
 group = "education.cccp"
 version = "0.0.1"
 
+// GBL-014 — channel-projected BOM platform (Central = real platform, JitPack = POM-only).
+val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
+
 dependencies {
-    implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+    if (centralChannel) {
+        implementation(platform("education.cccp:workspace-bom:0.0.268"))
+    } else {
+        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+    }
 
     implementation(kotlin("stdlib-jdk8"))
 
@@ -27,10 +34,8 @@ dependencies {
     testImplementation("org.mockito.kotlin:mockito-kotlin:5.4.0")
     testImplementation("org.mockito:mockito-junit-jupiter:5.12.0")
 
-    // Cucumber BDD
-    testImplementation(platform("io.cucumber:cucumber-bom:7.18.1"))
+    // Cucumber BDD (dependencies and platform BOM supplied by education.cccp.build.cucumber)
     testImplementation("io.cucumber:cucumber-junit-platform-engine")
-    testImplementation("io.cucumber:cucumber-kotlin")
 }
 
 gradlePlugin {

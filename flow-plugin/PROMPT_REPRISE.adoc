@@ -1,29 +1,24 @@
-= PROMPT_REPRISE — flow-gradle (Oakland) — Session 004 (close) — GBL-014-5 / GBL-014-4
-:session: 5
-:date: 2026-12-11
-:etat: Kotlin 2.5.0 aligné. TERMINÉE
-:epic_actif: GBL-014 (canal dual) — rollout settings + shim
-:epic_suivant: FLW-2 (flowStatus) — session 005
+= PROMPT_REPRISE — flow-gradle (Oakland)
+:session: 007
+:date: 2026-12-29
+:etat: CNV-21-5 TERMINÉE — conventions 0.0.57 + settings plugin build.workspace
+:epic_actif: CNV-21 (vague 2) — adoption conventions 0.0.57
+:epic_suivant: FLW-2 (flowStatus) — session 008
 
-== Session 004 terminée — canal conditionnel
+== Session 007 terminée — CNV-21-5
 
-* `settings.gradle.kts` (racine **et** `flow-plugin/`) : repository JitPack et
-  shim `useModule` (`education.cccp.build.*`) déclarés **seulement** si
-  `-Pchannel=jitpack` (défaut) ; `dependencyResolutionManagement` JitPack idem.
-* Shim conventions repointé `0.0.19`. `verifyChannel` n'existe pas à ce tag
-  (la tâche est enregistrée par **toutes** les conventions à partir de `0.0.20`) :
-  l'alignement se vérifie par lecture des settings.
-* Aucun code Kotlin, aucun test, aucune publication, aucun secret.
-* Rapport : `.agents/sessions/004-gbl-014-5-channel-conditional-settings.adoc`.
+* Settings plugin `education.cccp.build.workspace` 0.0.57 (racine + `flow-plugin`),
+  `workspaceConventions` : catalogue `0.0.268`, JitPack `0.0.136`, conventions
+  JitPack `0.0.19`.
+* Plugins `education.cccp.build.*` sans version (classpath settings) ; plateforme
+  BOM projetée par canal (central `0.0.268` / jitpack `0.0.136`).
+* Suppression préexistante `io.cucumber:cucumber-kotlin` (artefact inexistant).
+* Compiles + `validatePlugins` VERTS ; `ktlintCheck` absent (pas de plugin lint) ;
+  aucun workflow CI dans ce dépôt. Aucun bump/publication/tag.
+* Surface consommateur modifiée ? **non**.
+* Rapport : `.agents/sessions/007-cnv-21-5-adoption-conventions-0.0.57.adoc`.
 
-== Observation (non corrigée)
-
-`flow-plugin/build.gradle.kts:12` importe le BOM **JitPack** via
-`platform(...)` : même classe de constat **D5** que la réparation `bureau`
-(`d0e302b`). Inerte aujourd'hui (versions du plugin Kotlin / catalogue) ; à
-traiter dans une session GBL-014 dédiée.
-
-== Prochaine mission (session 005) — FLW-2 flowStatus
+== Prochaine mission (session 008) — FLW-2 flowStatus
 
 Statut complet du flow ticket→PR→review→merge.
 
@@ -37,10 +32,5 @@ Statut complet du flow ticket→PR→review→merge.
 - DAG N4 — consomme ticket-gradle + review-gradle (compileOnly)
 - Merge sous contrôle humain (`flowMerge` exige une PR approved)
 - `GITHUB_TOKEN` en variable d'environnement uniquement
-- Publication : canal **dual** `-Pchannel` (défaut `jitpack`) ; un tag = un commit
+- Publication : canal **dual** `-Pchannel` (défaut `central`) ; un tag = un commit
 - Local = Build, Tests = CI ; commits autorisés (décision pilote 2026-11-11)
-
-== Kotlin 2.5.0 alignment (cross-borough)
-
-* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
-* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
