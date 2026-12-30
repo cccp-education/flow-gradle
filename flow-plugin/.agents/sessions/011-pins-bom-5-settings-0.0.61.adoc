@@ -1,0 +1,26 @@
+= Session 011 — 2026-12-31 — PINS-BOM-5 (reste) : pin settings `education.cccp.build.workspace` `0.0.57 → 0.0.61`
+:session: 011
+:date: 2026-12-31
+
+== Fait
+
+* `settings.gradle.kts` racine : pin `education.cccp.build.workspace`
+  `0.0.57 → 0.0.61` (rollout PINS-BOM-5 piloté par `conventions-gradle`,
+  S-128 côté conventions). Sous-build `flow-plugin` déjà `0.0.61` ;
+  `catalogVersion` (`0.0.268`) et `settings-gradle.lockfile` racine inchangés.
+* Preuves locales `--offline` : `./gradlew help --offline -q` racine ✅ ;
+  `./gradlew help --offline -q` + `compileKotlin compileTestKotlin --offline -q`
+  racine ✅ ; `./gradlew -p flow-plugin help --offline -q` +
+  `compileKotlin compileTestKotlin --offline -q` ✅.
+* Aucun bump/publication/tag/train ; aucun test local ; aucun lock modifié ;
+  zéro secret, zéro Python.
+
+== Validation
+
+* Commit `8efb10f` (`build(settings): align workspace conventions plugin to
+  0.0.61 (PINS-BOM-5)`) ; dépôt sans workflow CI (manuel uniquement), aucune
+  preuve CI produite.
+
+== Reprise
+
+* Backlog ouvert : FLW-2 (`flowStatus`) — voir `flow-plugin/PROMPT_REPRISE.adoc`.

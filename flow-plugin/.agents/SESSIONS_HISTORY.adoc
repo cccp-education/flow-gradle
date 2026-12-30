@@ -6,6 +6,8 @@
 | 001 | 2026-07-03 | dev | Plugin stub créé CNV-6 natif — 4 convention plugins education.cccp.build.* v0.0.1 appliquées dès la création, compileKotlin SUCCESS | ✅ TERMINÉ
 | 004 | 2026-11-15 | build | GBL-014-5 / GBL-014-4 — settings conditionnels `-Pchannel` + shim conventions `0.0.19` (aucun code) | ✅ TERMINÉ
 | 009 | 2026-12-30 | build | CNV-25 — Central Portal (nmcp) centralized via conventions 0.0.61 (`nmcp.settings` local retiré, lock `workspace-bom:0.0.278` test/functionalTest + `nmcpTasks`, `verifyCentralPortalCentralized` 0 finding) | ✅ TERMINÉ
+| 010 | 2026-12-30 | build | PINS-BOM-5 — `verifyWorkspaceBomPin` + re-pin 0.0.279 | ✅ TERMINÉ
+| 011 | 2026-12-31 | build | PINS-BOM-5 (reste) — pin settings `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `help`/compiles VERTS ; commit `8efb10f` | ✅ TERMINÉ
 |===
 
 == Session 001 — JitPack mirror (CNV-16) — 2026-11-09

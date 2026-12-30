@@ -1,46 +1,35 @@
+= PROMPT_REPRISE — flow-gradle — Session 011 (close) → 012
+:session: 011
+:date: 2026-12-31
+:etat: ✅ S-011 — pin settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` (PINS-BOM-5 reste) ; aucun bump/publication/tag/train
+:epic_actif: PINS-BOM-5 (volet pins settings ✅ S-011) ; FLW-2 (flowStatus) à reprendre
 
+== Session 011 terminée — PINS-BOM-5 (reste) : settings plugin 0.0.61
 
-== Session 010 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
+* `settings.gradle.kts` racine : `education.cccp.build.workspace` `0.0.57 → 0.0.61`
+  (sous-build `flow-plugin` déjà `0.0.61`, `catalogVersion`/locks inchangés).
+* Preuves locales `--offline` : `help` racine ✅ ; `help` + `compileKotlin`
+  `compileTestKotlin` racine ✅ ; `-p flow-plugin` `help` + `compileKotlin`
+  `compileTestKotlin` ✅.
+* Commit `8efb10f` ; aucun bump/publication/tag/train ; aucun test local.
+* Rapport `.agents/sessions/011-pins-bom-5-settings-0.0.61.adoc`.
 
-* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Littéraux BOM remplacés par le helper channel-aware (`implementation` conservé, surface inchangée) ; garde exécutée via le wrapper parent `-p flow-plugin`.
-* `verifyWorkspaceBomPin` (`-PverifyWorkspaceBomPin.enabled=true`) → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS. Aucun bump/publication/tag, aucun test local.
+== Antérieur — Session 010 — PINS-BOM-5 : verifyWorkspaceBomPin + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279`, `WorkspaceCatalogCoordinates.workspaceBomNotation`,
+  `verifyWorkspaceBomPin` `WORKSPACE BOM PIN OK: expected '0.0.279'`, locks
+  rafraîchis, compiles VERTS.
 * Rapport `.agents/sessions/010-pins-bom-5-rollout.adoc`.
-:session: 009
-:date: 2026-12-30
-:etat: CNV-25 terminée — Central Portal (nmcp) centralized via conventions 0.0.61
-:epic_actif: CNV-25 — settings plugin `build.workspace` 0.0.61
-:epic_suivant: FLW-2 (flowStatus) — session 010
 
-== Session 009 terminée — CNV-25 : Central Portal (nmcp) centralized
+== Antérieur — Session 009 — CNV-25 : Central Portal (nmcp) centralized
 
-* `flow-plugin/settings.gradle.kts` : `id("com.gradleup.nmcp.settings").version("1.5.0")`
-  retiré, blocs `globalProps` et `nmcpSettings { ... }` retirés ; settings plugin
-  `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions`
-  inchangé (catalogue `0.0.268`).
-* Lock : `./gradlew -p flow-plugin dependencies --write-locks` → `workspace-bom:0.0.278`
-  (functionalTest/test classpaths), `compileClasspath`/`runtimeClasspath` conservent
-  `0.0.268` ; `nmcpTasks` verrouillé ; `settings-gradle.lockfile` généré.
-* Gates locales : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
-  `validatePlugins`, `checkKotlinAbi`, `verifyCentralPortalCentralized`
-  (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`) VERTS
-  (`ktlintCheck` absent, convention lint non appliquée ; dépôt sans CI).
-* Aucun bump/publication/tag ; surface consommateur **non**.
+* `nmcp.settings` local + `globalProps`/`nmcpSettings` retirés ; settings plugin
+  `0.0.57 → 0.0.61` ; lock `workspace-bom:0.0.278` (test/functionalTest),
+  `nmcpTasks` + `settings-gradle.lockfile` ; gates locales +
+  `verifyCentralPortalCentralized` (0 finding) VERTS.
 * Rapport `.agents/sessions/009-nmcp-centralized-rollout.adoc`.
 
-== Session 008 terminée — CNV-21-4 `quality`
-
-* Convention figée `education.cccp.build.quality` appliquée à `flow-plugin` :
-  `allWarningsAsErrors`, explicit API strict, `abiValidation()`,
-  `dependencyLocking.lockAllConfigurations()`.
-* Explicit API : `public class FlowPlugin`.
-* `api/flow-plugin.api` généré (`updateKotlinAbi`) ; `gradle.lockfile` +
-  `settings-gradle.lockfile` générés (`--write-locks`).
-* Gates : `compileKotlin`, `checkKotlinAbi`, `validatePlugins` VERTS ;
-  aucun workflow CI dans ce dépôt ; aucun bump/publication/tag.
-* Surface consommateur modifiée ? **non**.
-* Rapport : `.agents/sessions/008-cnv-21-4-quality-adoption.adoc`.
-
-== Prochaine mission (session 010) — FLW-2 flowStatus
+== Prochaine mission (session 012) — FLW-2 flowStatus
 
 Statut complet du flow ticket→PR→review→merge.
 
@@ -55,4 +44,5 @@ Statut complet du flow ticket→PR→review→merge.
 - Merge sous contrôle humain (`flowMerge` exige une PR approved)
 - `GITHUB_TOKEN` en variable d'environnement uniquement
 - Publication : canal **dual** `-Pchannel` (défaut `central`) ; un tag = un commit
-- Local = Build, Tests = CI ; commits autorisés (décision pilote 2026-11-11)
+- Local = Build, Tests = CI ; commits autorisés (décision pilote 2026-11-11) ;
+  pas de bump/release sans décision pilote explicite
