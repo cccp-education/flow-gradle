@@ -1,9 +1,25 @@
 = PROMPT_REPRISE — flow-gradle (Oakland)
-:session: 008
-:date: 2026-12-29
-:etat: CNV-21-4 terminée — convention `quality` adoptée (conventions 0.0.57)
-:epic_actif: CNV-21-4 — adoption convention qualité
-:epic_suivant: FLW-2 (flowStatus) — session 009
+:session: 009
+:date: 2026-12-30
+:etat: CNV-25 terminée — Central Portal (nmcp) centralized via conventions 0.0.61
+:epic_actif: CNV-25 — settings plugin `build.workspace` 0.0.61
+:epic_suivant: FLW-2 (flowStatus) — session 010
+
+== Session 009 terminée — CNV-25 : Central Portal (nmcp) centralized
+
+* `flow-plugin/settings.gradle.kts` : `id("com.gradleup.nmcp.settings").version("1.5.0")`
+  retiré, blocs `globalProps` et `nmcpSettings { ... }` retirés ; settings plugin
+  `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions`
+  inchangé (catalogue `0.0.268`).
+* Lock : `./gradlew -p flow-plugin dependencies --write-locks` → `workspace-bom:0.0.278`
+  (functionalTest/test classpaths), `compileClasspath`/`runtimeClasspath` conservent
+  `0.0.268` ; `nmcpTasks` verrouillé ; `settings-gradle.lockfile` généré.
+* Gates locales : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `validatePlugins`, `checkKotlinAbi`, `verifyCentralPortalCentralized`
+  (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`) VERTS
+  (`ktlintCheck` absent, convention lint non appliquée ; dépôt sans CI).
+* Aucun bump/publication/tag ; surface consommateur **non**.
+* Rapport `.agents/sessions/009-nmcp-centralized-rollout.adoc`.
 
 == Session 008 terminée — CNV-21-4 `quality`
 
@@ -18,7 +34,7 @@
 * Surface consommateur modifiée ? **non**.
 * Rapport : `.agents/sessions/008-cnv-21-4-quality-adoption.adoc`.
 
-== Prochaine mission (session 009) — FLW-2 flowStatus
+== Prochaine mission (session 010) — FLW-2 flowStatus
 
 Statut complet du flow ticket→PR→review→merge.
 

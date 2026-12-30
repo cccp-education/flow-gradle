@@ -3,7 +3,7 @@
 
 _Date création_ : 2026-06-01
 _Version_ : 0.1.0-SNAPSHOT
-_Dernière mise à jour_ : 2026-12-29 (session 007 — CNV-21-5)
+_Dernière mise à jour_ : 2026-12-30 (session 009 — CNV-25 Central Portal/nmcp centralized via conventions 0.0.61)
 
 '''
 == Vision Produit
@@ -117,3 +117,10 @@ et le pipeline CI (runner-gradle).
 * Livré : `id("education.cccp.build.quality")` (conventions `0.0.57`), explicit API (`public class FlowPlugin`), `api/flow-plugin.api`, `gradle.lockfile` + `settings-gradle.lockfile`.
 * Vérifs : `compileKotlin`, `checkKotlinAbi`, `validatePlugins` VERTS ; aucun workflow CI ; aucun bump/publication/tag ; surface consommateur non modifiée.
 * Rapport : `.agents/sessions/008-cnv-21-4-quality-adoption.adoc`.
+
+== ✅ CNV-25 — Central Portal (nmcp) centralized via conventions 0.0.61 (TERMINÉ session 009 — 2026-12-30)
+
+* Livré : `flow-plugin/settings.gradle.kts` — `id("com.gradleup.nmcp.settings").version("1.5.0")` retiré, blocs `globalProps` et `nmcpSettings { ... }` retirés ; settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé (catalogue `0.0.268`).
+* Lock : `workspace-bom:0.0.278` (test/functionalTest), `compileClasspath`/`runtimeClasspath` conservent `0.0.268` ; `nmcpTasks` verrouillé ; `settings-gradle.lockfile` généré.
+* Vérifs : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`, `validatePlugins`, `checkKotlinAbi`, `verifyCentralPortalCentralized` (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`) VERTS ; dépôt sans CI ; aucun bump/publication/tag ; surface consommateur non modifiée.
+* Rapport : `.agents/sessions/009-nmcp-centralized-rollout.adoc`.
