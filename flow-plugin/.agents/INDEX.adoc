@@ -1,4 +1,6 @@
-= INDEX — Flow Gradle (Oakland)
+
+
+_Derniere mise a jour_ : 2026-12-30 — Session 010 — **PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279** : plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, `catalogVersion → 0.0.279`, locks rafraîchis, garde `WORKSPACE BOM PIN OK: expected '0.0.279'`, compiles VERTS ; aucun bump/publication/tag, aucun test local. Rapport `.agents/sessions/010-pins-bom-5-rollout.adoc`.
 :toc:
 
 _Règles absolues_ : voir `AGENT.adoc`

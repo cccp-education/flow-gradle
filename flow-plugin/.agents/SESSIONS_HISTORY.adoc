@@ -80,3 +80,8 @@ locking (`gradle.lockfile` + `settings-gradle.lockfile`). Gates
 `compileKotlin`/`checkKotlinAbi`/`validatePlugins` VERTS ; aucun workflow CI ;
 aucun bump/publication/tag. Surface consommateur ? **non**. Rapport
 `.agents/sessions/008-cnv-21-4-quality-adoption.adoc`.
+
+== Session 010 — 2026-12-30 — PINS-BOM-5
+Titre:: adoption `verifyWorkspaceBomPin` + re-pin catalogue/BOM `0.0.279` + locks rafraîchis
+Preuves:: `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS
+Rapport:: `.agents/sessions/010-pins-bom-5-rollout.adoc`
