@@ -1,8 +1,15 @@
-= PROMPT_REPRISE — flow-gradle — Session 011 (close) → 012
-:session: 011
+= PROMPT_REPRISE — flow-gradle — Session 013 (close) → 014
+:session: 013
 :date: 2026-12-31
-:etat: ✅ S-011 — pin settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` (PINS-BOM-5 reste) ; aucun bump/publication/tag/train
-:epic_actif: PINS-BOM-5 (volet pins settings ✅ S-011) ; FLW-2 (flowStatus) à reprendre
+:etat: ✅ S-013 — Rollout catalogue/BOM workspace 0.0.281 + settings plugin 0.0.62 (racine + `flow-plugin`) ; locks rafraîchis ; gardes `verifyWorkspaceBomPin` (expected 0.281), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; compiles VERTS ; dépôt sans CI (gates locales) ; aucun bump/publication/tag/train
+:epic_actif: Rollout BOM 0.0.281 ✅ S-013 ; PINS-BOM-5 ✅ S-011 ; FLW-2 (flowStatus) à reprendre
+
+== Session 013 terminée — Rollout BOM 0.0.281 + settings plugin 0.0.62
+
+* `settings.gradle.kts` racine et `flow-plugin/settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281`.
+* `flow-plugin/gradle.lockfile` + `settings-gradle.lockfile` rafraîchis (`workspace-bom` `0.0.279 → 0.0.281`) ; `CHANGELOG.md` mis à jour.
+* Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; dépôt sans workflow CI (gates locales uniquement).
+* Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `.agents/sessions/013-rollout-bom-0.0.281.adoc`.
 
 == Session 011 terminée — PINS-BOM-5 (reste) : settings plugin 0.0.61
 

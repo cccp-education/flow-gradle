@@ -9,6 +9,7 @@
 | 010 | 2026-12-30 | build | PINS-BOM-5 — `verifyWorkspaceBomPin` + re-pin 0.0.279 | ✅ TERMINÉ
 | 011 | 2026-12-31 | build | PINS-BOM-5 (reste) — pin settings `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `help`/compiles VERTS ; commit `8efb10f` | ✅ TERMINÉ
 | 012 | 2026-12-31 | build | CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source (`includeBuild` conditionnel racine + `flow-plugin`), `CHANGELOG.md` racine, gardes `verifyActionsPinned`/`verifyChangelogEntry`/`verifyEvals` VERTES ; aucun bump/publication/tag | ✅ TERMINÉ
+| 013 | 2026-12-31 | build | Rollout catalogue/BOM workspace 0.281 + settings plugin 0.0.62 (racine + `flow-plugin`, locks rafraîchis, `CHANGELOG.md`, gardes `verifyWorkspaceBomPin`/`verifyCentralPortalCentralized`/`verifyNoGuardDuplication` VERTES) ; dépôt sans CI ; aucun bump/publication/tag | ✅ TERMINÉ
 |===
 
 == Session 001 — JitPack mirror (CNV-16) — 2026-11-09
