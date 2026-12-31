@@ -130,3 +130,8 @@ et le pipeline CI (runner-gradle).
 * `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
 * Littéraux BOM remplacés par le helper channel-aware (`implementation` conservé, surface inchangée) ; garde exécutée via le wrapper parent `-p flow-plugin`.
 * `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.
+
+== ✅ CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source (TERMINÉ session 012 — 2026-12-31)
+
+* `settings.gradle.kts` racine + `flow-plugin/settings.gradle.kts` `includeBuild` conditionnel ; `flow-plugin/build.gradle.kts` `hygiene` (`actionsPinned`/`changelog`/`evals`) robuste aux 2 modes ; `CHANGELOG.md` racine ; `.gitignore` `.deps`.
+* Gates locales VERTES (`ACTIONS PIN OK: 0 file(s)`, `CHANGELOG OK`, `EVALS OK`, racine et `-p flow-plugin`) ; dépôt sans CI ; aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/012-cnv-hyg-3-source-rollout.adoc`.
