@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Durable activation of `verifyNoGuardDuplication` guard.
 - Workspace catalogue pin aligned to `0.279` and `verifyWorkspaceBomPin` /
   `verifyCentralPortalCentralized` durably enabled in `gradle.properties`.
 - Adoption of the `education.cccp.build.borough.plugin` convention facade
