@@ -1,0 +1,55 @@
+= Session 012 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source (flow-gradle)
+:date: 2026-12-31
+:session: 012
+:us: CNV-HYG-3 (rollout)
+:borough: flow-gradle (Oakland)
+
+== Mission
+
+Généraliser le pilote `codebase-gradle` (S-328) : consommer
+`education.cccp.build.hygiene` (`verifyActionsPinned`, `verifyChangelogEntry`,
+`verifyEvals`) par substitution source de `conventions-plugin`, sans release,
+sans bump (`conventions-plugin` reste `0.0.61`, `flow-plugin` reste `0.0.1`),
+sans publication, sans tag ni train.
+
+== Livré
+
+* `flow-gradle/settings.gradle.kts` (racine, `include(":flow-plugin")`) et
+  `flow-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source
+  `conventions-gradle` (`.deps/conventions-gradle/conventions-plugin` CI,
+  `../conventions-gradle/conventions-plugin` / `../../conventions-gradle/conventions-plugin`
+  local) ; si absent, résolution publiée inchangée.
+* `flow-plugin/build.gradle.kts` : `id("education.cccp.build.hygiene")` +
+  `hygieneConventions` :
+  * `actionsPinned { rootDir = repositoryRoot }` (racine dépôt, robuste aux deux
+    modes de build : autonome depuis `flow-plugin/` ou depuis la racine) ;
+  * `changelog { file = <racine>/CHANGELOG.md }` ;
+  * `evals` défauts (zéro fixture → no-op).
+* `CHANGELOG.md` racine créé (Keep a Changelog 1.1.0 + SemVer, anglais).
+* `.gitignore` : `.deps/`.
+
+== Vérifications locales (aucun test local)
+
+[cols="3,2", options="header"]
+|===
+| Commande | Résultat
+| `./gradlew -p flow-plugin compileKotlin compileTestKotlin validatePlugins --offline -q` | ✅ VERT
+| `./gradlew -p flow-plugin verifyActionsPinned verifyChangelogEntry verifyEvals --offline` | ✅ VERT (`ACTIONS PIN OK: 0 file(s)` ; `CHANGELOG OK: ../CHANGELOG.md` ; `EVALS OK`)
+| `./gradlew compileKotlin compileTestKotlin validatePlugins --offline -q` (racine) | ✅ VERT
+| `./gradlew verifyActionsPinned verifyChangelogEntry verifyEvals --offline` (racine) | ✅ VERT
+|===
+
+Note : `ktlintCheck` n'est pas enregistrée dans `flow-plugin` (convention `lint`
+non appliquée — préexistant, hors périmètre). Le dépôt n'a pas de workflow CI
+(preuve locale uniquement).
+
+== Gouvernance
+
+* `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc` synchronisés.
+* Ce rapport : `.agents/sessions/012-cnv-hyg-3-source-rollout.adoc`.
+
+== Bilan
+
+* Aucun bump, aucune publication, aucun tag, aucun train, zéro secret, zéro Python.
+* Surface consommateur modifiée ? **non**.

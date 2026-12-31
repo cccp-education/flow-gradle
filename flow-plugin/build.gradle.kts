@@ -6,6 +6,32 @@ plugins {
     id("education.cccp.build.functional-test")
     id("education.cccp.build.cucumber")
     id("education.cccp.build.quality")
+    // CNV-HYG-3 — engineering hygiene convention resolved from the conventions
+    // source tree (see `settings.gradle.kts` source substitution).
+    id("education.cccp.build.hygiene")
+}
+
+// CNV-HYG-3 — the plugin can be built autonomously (root = flow-plugin) or from
+// the repository root (root = flow-gradle, `include(":flow-plugin")`). Both the
+// `.github/` tree and `CHANGELOG.md` live at the repository root.
+val repositoryRoot: File =
+    if (rootProject.projectDir.name == "flow-plugin") {
+        rootProject.projectDir.parentFile
+    } else {
+        rootProject.projectDir
+    }
+hygieneConventions {
+    actionsPinned {
+        enabled = true
+        rootDir = repositoryRoot
+    }
+    changelog {
+        enabled = true
+        file = repositoryRoot.resolve("CHANGELOG.md").absolutePath
+    }
+    evals {
+        enabled = true
+    }
 }
 
 group = "education.cccp"

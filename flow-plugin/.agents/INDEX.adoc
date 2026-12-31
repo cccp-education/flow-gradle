@@ -1,6 +1,7 @@
 
 
-_Derniere mise a jour_ : 2026-12-31 — Session 011 — **PINS-BOM-5 (reste) : pin settings `education.cccp.build.workspace` `0.0.57 → 0.0.61`** : `settings.gradle.kts` racine aligné `0.0.61` (sous-build `flow-plugin` déjà `0.0.61`), `catalogVersion`/lock racine inchangés ; preuves locales `--offline` `help` racine + `-p flow-plugin` `help`/`compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag/train/test local ; commit `8efb10f` ; rapport `.agents/sessions/011-pins-bom-5-settings-0.0.61.adoc`.
+_Derniere mise a jour_ : 2026-12-31 — Session 012 — **CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source** : `settings.gradle.kts` racine + `flow-plugin/settings.gradle.kts` `includeBuild` conditionnel du source `conventions-gradle` ; `flow-plugin/build.gradle.kts` applique `hygiene` (`actionsPinned.rootDir` racine dépôt robuste aux 2 modes, `changelog` racine, `evals`) ; `CHANGELOG.md` racine + `.gitignore` `.deps/` ; gates locales `compileKotlin compileTestKotlin validatePlugins` + `verifyActionsPinned verifyChangelogEntry verifyEvals` VERTES (racine et `-p flow-plugin`) ; aucun bump/publication/tag/train ; surface consommateur **non** ; rapport `.agents/sessions/012-cnv-hyg-3-source-rollout.adoc`.
+_Derniere mise a jour (anterieure)_ : 2026-12-31 — Session 011 — **PINS-BOM-5 (reste) : pin settings `education.cccp.build.workspace` `0.0.57 → 0.0.61`** : `settings.gradle.kts` racine aligné `0.0.61` (sous-build `flow-plugin` déjà `0.0.61`), `catalogVersion`/lock racine inchangés ; preuves locales `--offline` `help` racine + `-p flow-plugin` `help`/`compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag/train/test local ; commit `8efb10f` ; rapport `.agents/sessions/011-pins-bom-5-settings-0.0.61.adoc`.
 _Derniere mise a jour (anterieure)_ : 2026-12-30 — Session 010 — **PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279** : plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, `catalogVersion → 0.0.279`, locks rafraîchis, garde `WORKSPACE BOM PIN OK: expected '0.0.279'`, compiles VERTS ; aucun bump/publication/tag, aucun test local. Rapport `.agents/sessions/010-pins-bom-5-rollout.adoc`.
 :toc:
 
@@ -14,10 +15,11 @@ _Dernière mise à jour (antérieure) : 2026-12-29 — Session 007 — CNV-21-5 
 _Derniere mise a jour : 2026-12-16 — Session 006 — hygiène AsciiDoc (0 ERROR/0 WARNING sur `SESSIONS_HISTORY.adoc`)_
 _Derniere mise a jour : 2026-11-15 — Session 004 — GBL-014-5 : settings conditionnels `-Pchannel` (défaut `jitpack`, JitPack repo + shim seulement en `jitpack`) + shim conventions `0.0.19` (GBL-014-4)_
 _Dernière mise à jour_ : 2026-11-13 (Session 002 — CNV-17 : JitPack **canal unique** des artefacts publics ; shim `conventions-plugin:0.0.17`, BOM `0.0.136`, coordonnée `flow-plugin:0.0.1`.)
-_Session terminée_ : 009 — CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61 ✅ TERMINÉ
+_Session terminée_ : 012 — CNV-HYG-3 rollout : hygiène par substitution source ✅ TERMINÉ
+_Session terminée (antérieure)_ : 009 — CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61 ✅ TERMINÉ
 _Session terminée (antérieure)_ : 008 — CNV-21-4 : adoption convention `quality` (explicit API, ABI, locking) ✅ TERMINÉ
 _Session terminée (antérieure)_ : 007 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `build.workspace` ✅ TERMINÉ
-_Prochaine session_ : 010 — flowStatus (EPIC FLW-2) : statut complet du flow ticket→PR→review→merge
+_Prochaine session_ : 013 — flowStatus (EPIC FLW-2) : statut complet du flow ticket→PR→review→merge
 
 == Roadmap
 
