@@ -48,3 +48,7 @@
 * `settings.gradle.kts` racine et `flow-plugin/settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281` ; locks rafraîchis (`workspace-bom` `0.281`) ; `CHANGELOG.md` mis à jour.
 * Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; dépôt sans CI (gates locales uniquement).
 * Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `flow-gradle/flow-plugin/.agents/sessions/013-rollout-bom-0.0.281.adoc`.
+
+== Session 014 — Renommage façade conventions components (2027-01-02)
+
+Plugin id `education.cccp.build.components.plugin`/`.components.library` dans `build.gradle.kts`, `CHANGELOG.md` aligné ; aucun bump/publication/tag ; rapport `.agents/sessions/014-components-facade-rename.adoc`.

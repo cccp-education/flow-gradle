@@ -1,0 +1,18 @@
+= PROMPT_REPRISE — flow-plugin — Session 014 (close) → 15
+:session: 014
+:date: 2027-01-02
+:etat: ✅ S-014 — Renommage façade conventions `borough` → `components` : `education.cccp.build.components.plugin` / `.components.library` dans `build.gradle.kts` ; `CHANGELOG.md` aligné ; aucun bump/publication/tag ; surface artefact **non**
+:epic_actif: aucun
+:epic_suivant: instruction pilote
+
+== Session 014 — Renommage façade components (2027-01-02)
+
+* `build.gradle.kts` : `education.cccp.build.components.plugin` / `.components.library` (ex-`borough.*`), commentaires alignés.
+* `CHANGELOG.md` : référence plugin id alignée.
+* Aucun code métier ni test modifié ; aucun test local ; aucun bump/publication/tag ; surface artefact **non**.
+* Rapport `.agents/sessions/014-components-facade-rename.adoc`.
+
+== Rappels
+
+- Local = Build, Tests = CI ; zéro secret.
+- GBL-022 D22.7 : aucune publication/bump/tag sans instruction pilote.
